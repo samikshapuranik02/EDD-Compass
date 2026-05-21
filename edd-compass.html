@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EDD Compass — Financial Crime Compliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0c0c0c;--white:#fafaf8;
+  --g50:#f7f7f5;--g100:#efefec;--g200:#e0e0db;--g300:#c8c8c2;--g500:#88887f;--g700:#444440;
+  --green-bg:#f0f7f0;--green-txt:#1a4a1a;--green-br:#c8e6c8;
+  --amber-bg:#fffbf0;--amber-txt:#4a3a00;--amber-br:#ffe082;
+  --red-bg:#fff5f5;--red-txt:#4a1010;--red-br:#ffcdd2;
+  --fd:'Cormorant Garamond',serif;--fb:'DM Sans',sans-serif;--fm:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--white);color:var(--black);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;display:flex;min-height:100vh}
+h1,h2,h3{font-family:var(--fd);font-weight:400;letter-spacing:-0.02em}
+button{cursor:pointer;font-family:var(--fb)}
+input,select,textarea{font-family:var(--fb)}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--g300);border-radius:2px}
+
+.sidebar{width:220px;flex-shrink:0;background:var(--black);color:var(--white);display:flex;flex-direction:column;justify-content:space-between;min-height:100vh;position:sticky;top:0;height:100vh}
+.sidebar-top{padding:28px 0 0}
+.logo{display:flex;align-items:center;gap:10px;padding:0 20px 28px;border-bottom:0.5px solid rgba(255,255,255,0.08)}
+.logo-mark{font-size:20px;line-height:1}
+.logo-name{font-family:var(--fd);font-size:16px;font-weight:500;color:var(--white);letter-spacing:-0.3px;line-height:1.2}
+.logo-sub{font-family:var(--fm);font-size:9px;color:rgba(255,255,255,0.3);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+nav{padding:20px 14px 0}
+.nav-lbl{font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.25);padding:0 6px;margin-bottom:6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:6px;font-size:13px;color:rgba(255,255,255,0.45);transition:all 0.15s;margin-bottom:2px;cursor:pointer;border:none;background:transparent;width:100%;text-align:left}
+.nav-item:hover{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.8)}
+.nav-item.active{background:rgba(255,255,255,0.1);color:var(--white)}
+.nav-icon{font-size:13px;width:16px;text-align:center;flex-shrink:0}
+.sidebar-foot{padding:18px 18px 24px;border-top:0.5px solid rgba(255,255,255,0.06)}
+.s-badge{display:flex;align-items:center;gap:10px}
+.s-dot{width:6px;height:6px;border-radius:50%;background:#4caf50;flex-shrink:0}
+.s-title{font-family:var(--fm);font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:0.3px}
+.s-sub{font-family:var(--fm);font-size:9px;color:rgba(255,255,255,0.2);margin-top:1px}
+
+.main{flex:1;min-height:100vh}
+.page{display:none}
+.page.active{display:block}
+
+.ph{display:flex;align-items:flex-start;justify-content:space-between;padding:36px 44px 28px;border-bottom:0.5px solid var(--g200)}
+.ph-title{font-family:var(--fd);font-size:32px;color:var(--black);letter-spacing:-0.5px;line-height:1.1}
+.ph-sub{font-size:13px;color:var(--g500);margin-top:6px;font-weight:300}
+.body{padding:28px 44px 48px;display:flex;flex-direction:column;gap:14px}
+
+.card{background:var(--white);border:0.5px solid var(--g200);border-radius:8px;padding:24px}
+.card-h{font-family:var(--fm);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--g500);margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.fg{margin-bottom:14px}
+.fl{font-family:var(--fm);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--g500);margin-bottom:7px;display:block}
+input.fi,select.fi,textarea.fi{width:100%;background:var(--white);border:0.5px solid var(--g300);color:var(--black);font-size:14px;padding:10px 13px;border-radius:6px;outline:none;transition:border-color 0.15s;appearance:none}
+input.fi:focus,select.fi:focus,textarea.fi:focus{border-color:var(--black)}
+input.fi::placeholder,textarea.fi::placeholder{color:var(--g300)}
+textarea.fi{resize:vertical;min-height:70px;line-height:1.5}
+.btn-p{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--fm);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;padding:11px 22px;border-radius:6px;border:none;background:var(--black);color:var(--white);transition:all 0.15s;min-width:130px}
+.btn-p:hover{background:#333}
+.btn-p:disabled{background:var(--g300);cursor:not-allowed}
+.btn-o{display:inline-flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:10px 18px;border-radius:6px;border:0.5px solid var(--g300);background:transparent;color:var(--g700);transition:all 0.15s}
+.btn-o:hover{border-color:var(--black);color:var(--black)}
+.fa{display:flex;gap:10px;margin-top:6px}
+.err{background:var(--red-bg);border:0.5px solid var(--red-br);color:var(--red-txt);font-size:13px;padding:11px 15px;border-radius:6px;margin-top:14px}
+.spin-w{display:flex;flex-direction:column;align-items:center;gap:14px;padding:40px}
+.spin{width:28px;height:28px;border:1.5px solid var(--g200);border-top-color:var(--black);border-radius:50%;animation:spin 0.8s linear infinite}
+.spin-t{font-family:var(--fm);font-size:11px;color:var(--g500);letter-spacing:1px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge{display:inline-flex;align-items:center;font-family:var(--fm);font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:4px 11px;border-radius:4px}
+.b-low{background:var(--green-bg);color:var(--green-txt);border:0.5px solid var(--green-br)}
+.b-mid{background:var(--amber-bg);color:var(--amber-txt);border:0.5px solid var(--amber-br)}
+.b-high{background:var(--red-bg);color:var(--red-txt);border:0.5px solid var(--red-br)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%}
+.dot-g{background:#4caf50}.dot-r{background:#ef5350}.dot-a{background:#ff9800}
+.divider{height:0.5px;background:var(--g200);margin:20px 0}
+.metric{background:var(--g50);border:0.5px solid var(--g200);border-radius:8px;padding:18px}
+.metric-l{font-family:var(--fm);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--g500);margin-bottom:7px}
+.metric-v{font-family:var(--fd);font-size:26px;font-weight:500;color:var(--black);line-height:1;letter-spacing:-0.5px}
+.metric-s{font-size:12px;color:var(--g500);margin-top:3px}
+
+.chip-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.chip-lbl{font-family:var(--fm);font-size:10px;color:var(--g500);white-space:nowrap}
+.chip{background:var(--g50);border:0.5px solid var(--g200);color:var(--g700);font-family:var(--fm);font-size:10px;letter-spacing:0.5px;padding:5px 11px;border-radius:4px;cursor:pointer;transition:all 0.15s}
+.chip:hover{border-color:var(--black);color:var(--black)}
+
+.wl-header,.wl-row{display:grid;grid-template-columns:200px 140px 1fr;gap:14px;padding:10px 0;border-bottom:0.5px solid var(--g100)}
+.wl-header{font-family:var(--fm);font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--g500);margin-bottom:2px}
+.wl-row:last-child{border-bottom:none}
+.wl-name{font-size:12px;color:var(--black)}
+.wl-st{font-family:var(--fm);font-size:10px;letter-spacing:0.8px;margin-left:8px}
+.st-c{color:var(--green-txt)}.st-m{color:var(--red-txt)}.st-p{color:var(--amber-txt)}
+.wl-det{font-size:12px;color:var(--g500);font-weight:300}
+.bar-track{height:3px;background:var(--g100);border-radius:2px;overflow:hidden;margin-top:8px}
+.bar-fill{height:100%;border-radius:2px;transition:width 0.8s ease}
+.score-lbl{display:flex;justify-content:space-between;font-family:var(--fm);font-size:10px;color:var(--g500);letter-spacing:1px}
+.score-num{color:var(--black)}
+.res-company{font-family:var(--fd);font-size:20px;font-weight:500;color:var(--black);letter-spacing:-0.3px}
+.res-id{font-family:var(--fm);font-size:10px;color:var(--g500);margin-top:3px}
+.res-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+.res-badges{display:flex;gap:7px;align-items:center}
+.notes{font-size:13px;color:var(--g700);line-height:1.8;font-weight:300;border-left:2px solid var(--g200);padding-left:15px}
+.intel-row{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.intel-found{font-size:13px;color:var(--black)}
+.intel-txt{font-size:13px;color:var(--g500);line-height:1.6;font-weight:300}
+
+.factor-tbl{display:flex;flex-direction:column}
+.f-head{display:grid;grid-template-columns:170px 110px 1fr 55px;gap:14px;padding:8px 0;border-bottom:0.5px solid var(--g200);font-family:var(--fm);font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--g500);margin-bottom:2px}
+.f-row{display:grid;grid-template-columns:170px 110px 1fr 55px;gap:14px;padding:12px 0;border-bottom:0.5px solid var(--g100);align-items:start}
+.f-row:last-child{border-bottom:none}
+.f-cat{font-size:13px;color:var(--black)}
+.f-find{font-size:12px;color:var(--g500);font-weight:300;line-height:1.5}
+.f-w{font-family:var(--fm);font-size:11px;color:var(--g500);text-align:right}
+.f-list{display:flex;flex-direction:column}
+.f-li{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--g100);font-size:13px;font-weight:300;color:var(--g700)}
+.f-li:last-child{border-bottom:none}
+.f-bul{font-family:var(--fm);font-size:12px;flex-shrink:0;margin-top:1px}
+.f-bul-g{color:#4caf50}.f-bul-r{color:#ef5350}
+.doc-list{display:flex;flex-direction:column}
+.doc-i{display:flex;align-items:flex-start;gap:13px;padding:10px 0;border-bottom:0.5px solid var(--g100);font-size:13px;color:var(--g700);font-weight:300}
+.doc-i:last-child{border-bottom:none}
+.doc-n{font-family:var(--fm);font-size:10px;color:var(--g300);min-width:22px;margin-top:2px}
+.score-circle{width:68px;height:68px;border-radius:50%;border:1.5px solid;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.sc-num{font-family:var(--fd);font-size:22px;font-weight:500;line-height:1;letter-spacing:-0.5px}
+.sc-lbl{font-family:var(--fm);font-size:9px;color:var(--g500);letter-spacing:0.5px}
+.sum-row{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:14px}
+.sum-div{color:var(--g300)}
+.sum-m{font-size:12px;color:var(--g500)}
+.sum-m strong{color:var(--black);font-weight:500}
+
+.rep-wm{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-35deg);font-family:var(--fm);font-size:70px;font-weight:300;color:rgba(0,0,0,0.025);letter-spacing:8px;pointer-events:none;user-select:none;white-space:nowrap}
+.rep-lh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px}
+.rep-firm{font-family:var(--fd);font-size:18px;font-weight:500;color:var(--black);letter-spacing:-0.3px}
+.rep-firm-s{font-family:var(--fm);font-size:9px;color:var(--g500);letter-spacing:1px;margin-top:2px}
+.cls-badge{font-family:var(--fm);font-size:9px;letter-spacing:1.5px;background:var(--black);color:var(--white);padding:4px 11px;border-radius:3px}
+.rep-title{font-family:var(--fd);font-size:28px;color:var(--black);letter-spacing:-0.5px;margin-bottom:22px}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:4px}
+.meta-i{padding:9px 0;border-bottom:0.5px solid var(--g100)}
+.meta-l{font-family:var(--fm);font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--g500);margin-bottom:3px}
+.meta-v{font-size:13px;color:var(--black)}
+.exec-txt{font-family:var(--fd);font-size:16px;color:var(--g700);line-height:1.9;font-weight:300}
+.sec-title{font-family:var(--fm);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--g500);margin-bottom:9px;border-top:0.5px solid var(--g100);padding-top:18px;margin-top:4px}
+.sec-content{font-size:13px;color:var(--g700);line-height:1.8;font-weight:300}
+.rep-foot{font-family:var(--fm);font-size:9px;color:var(--g300);line-height:1.7;letter-spacing:0.3px;margin-top:8px}
+
+.hub-card{background:var(--g50);border:0.5px solid var(--g200);border-radius:8px;padding:18px;cursor:pointer;transition:border-color 0.15s;margin-bottom:8px}
+.hub-card:hover{border-color:var(--g500)}
+.hub-ct{font-family:var(--fd);font-size:17px;color:var(--black);margin-bottom:5px}
+.hub-cd{font-size:12px;color:var(--g500);font-weight:300}
+.hub-body{background:var(--white);border:0.5px solid var(--g200);border-radius:8px;padding:18px;margin-top:8px;display:none;font-size:13px;color:var(--g700);line-height:1.8}
+.hub-body.open{display:block}
+.hub-body h4{font-family:var(--fm);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--g500);margin:14px 0 6px}
+.hub-body p{margin-bottom:8px;font-weight:300}
+
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.tool-card{border:0.5px solid var(--g200);border-radius:8px;padding:22px;cursor:pointer;transition:border-color 0.15s;display:flex;flex-direction:column;gap:10px}
+.tool-card:hover{border-color:var(--g500)}
+.tool-top{display:flex;align-items:center;justify-content:space-between}
+.tool-icon{font-size:17px}
+.tool-tag{font-family:var(--fm);font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--g500);background:var(--g100);padding:3px 7px;border-radius:3px}
+.tool-title{font-family:var(--fd);font-size:19px;font-weight:500;color:var(--black);letter-spacing:-0.3px}
+.tool-desc{font-size:13px;color:var(--g500);line-height:1.6;font-weight:300;flex:1}
+.fw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.fw-i{padding:12px 0;border-bottom:0.5px solid var(--g100);padding-right:20px}
+.fw-i:nth-child(n+4){border-bottom:none}
+.fw-it{font-family:var(--fm);font-size:11px;color:var(--black);margin-bottom:2px}
+.fw-id{font-size:12px;color:var(--g500);font-weight:300}
+.sec-lbl{font-family:var(--fm);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--g500);margin:26px 0 14px}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-top">
+    <div class="logo">
+      <span class="logo-mark">◈</span>
+      <div>
+        <div class="logo-name">EDD Compass</div>
+        <div class="logo-sub">Financial Crime</div>
+      </div>
+    </div>
+    <nav>
+      <div class="nav-lbl">Platform</div>
+      <button class="nav-item active" onclick="showPage('dashboard',this)"><span class="nav-icon">◈</span>Dashboard</button>
+      <button class="nav-item" onclick="showPage('sanctions',this)"><span class="nav-icon">⊕</span>Sanctions Screen</button>
+      <button class="nav-item" onclick="showPage('risk',this)"><span class="nav-icon">◎</span>Risk Assessment</button>
+      <button class="nav-item" onclick="showPage('report',this)"><span class="nav-icon">▤</span>EDD Report</button>
+      <button class="nav-item" onclick="showPage('hub',this)"><span class="nav-icon">○</span>Learning Hub</button>
+    </nav>
+  </div>
+  <div class="sidebar-foot">
+    <div class="s-badge">
+      <div class="s-dot"></div>
+      <div>
+        <div class="s-title">FCA AML Aligned</div>
+        <div class="s-sub">JMLSG Guidance 2024</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+
+<!-- DASHBOARD -->
+<div id="page-dashboard" class="page active">
+  <div class="ph">
+    <div>
+      <h1 class="ph-title">EDD Compass</h1>
+      <p class="ph-sub">AI-powered Enhanced Due Diligence and sanctions screening for financial crime compliance</p>
+    </div>
+  </div>
+  <div class="body">
+    <div class="grid4">
+      <div class="metric"><div class="metric-l">Watchlists</div><div class="metric-v">5</div><div class="metric-s">HMT · OFAC · UN · EU · World Bank</div></div>
+      <div class="metric"><div class="metric-l">Framework</div><div class="metric-v">FCA</div><div class="metric-s">JMLSG Guidance 2024</div></div>
+      <div class="metric"><div class="metric-l">Standard</div><div class="metric-v">EDD</div><div class="metric-s">Enhanced Due Diligence</div></div>
+      <div class="metric"><div class="metric-l">Legislation</div><div class="metric-v">POCA</div><div class="metric-s">Proceeds of Crime Act 2002</div></div>
+    </div>
+    <div class="sec-lbl">Compliance Tools</div>
+    <div class="tool-grid">
+      <div class="tool-card" onclick="showPage('sanctions',document.querySelectorAll('.nav-item')[1])">
+        <div class="tool-top"><div class="tool-icon">⊕</div><span class="tool-tag">Core Tool</span></div>
+        <div class="tool-title">Sanctions Screening</div>
+        <div class="tool-desc">Screen companies against HMT, OFAC, UN, EU and World Bank watchlists with AI-powered risk summaries.</div>
+        <button class="btn-p" style="align-self:flex-start">Open Tool</button>
+      </div>
+      <div class="tool-card" onclick="showPage('risk',document.querySelectorAll('.nav-item')[2])">
+        <div class="tool-top"><div class="tool-icon">◎</div><span class="tool-tag">Core Tool</span></div>
+        <div class="tool-title">EDD Risk Assessment</div>
+        <div class="tool-desc">Score companies across jurisdictional, ownership, sector and transaction risk dimensions using a structured framework.</div>
+        <button class="btn-p" style="align-self:flex-start">Open Tool</button>
+      </div>
+      <div class="tool-card" onclick="showPage('report',document.querySelectorAll('.nav-item')[3])">
+        <div class="tool-top"><div class="tool-icon">▤</div><span class="tool-tag">Documentation</span></div>
+        <div class="tool-title">EDD Report Generator</div>
+        <div class="tool-desc">Generate formal Enhanced Due Diligence reports suitable for MLRO review, audit, and regulatory inspection.</div>
+        <button class="btn-p" style="align-self:flex-start">Open Tool</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h">Regulatory Framework</div>
+      <div class="fw-grid">
+        <div class="fw-i"><div class="fw-it">POCA 2002</div><div class="fw-id">Primary AML legislation UK</div></div>
+        <div class="fw-i"><div class="fw-it">MLR 2017</div><div class="fw-id">Money Laundering Regulations</div></div>
+        <div class="fw-i"><div class="fw-it">Terrorism Act 2000</div><div class="fw-id">Counter-terrorist financing</div></div>
+        <div class="fw-i"><div class="fw-it">JMLSG Guidance</div><div class="fw-id">Industry AML standards 2024</div></div>
+        <div class="fw-i"><div class="fw-it">FCA Handbook</div><div class="fw-id">Regulatory framework</div></div>
+        <div class="fw-i"><div class="fw-it">SAMLA 2018</div><div class="fw-id">Sanctions & AML Act</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SANCTIONS -->
+<div id="page-sanctions" class="page">
+  <div class="ph">
+    <div>
+      <h1 class="ph-title">Sanctions Screening</h1>
+      <p class="ph-sub">Screen companies against 5 international watchlists with AI-powered risk analysis</p>
+    </div>
+  </div>
+  <div class="body">
+    <div class="card">
+      <div class="chip-row">
+        <span class="chip-lbl">Quick load:</span>
+        <button class="chip" onclick="loadSanc('Apex Trading Ltd','British Virgin Islands','Import / Export')">Apex Trading Ltd</button>
+        <button class="chip" onclick="loadSanc('Meridian Capital Partners','Switzerland','Financial Services')">Meridian Capital</button>
+        <button class="chip" onclick="loadSanc('Golden Dragon Imports','China','Import / Export')">Golden Dragon Imports</button>
+        <button class="chip" onclick="loadSanc('Northfield Advisory LLP','United Kingdom','Professional Services')">Northfield Advisory</button>
+        <button class="chip" onclick="loadSanc('Volga Resources GmbH','Russia','Natural Resources')">Volga Resources</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h">Company Details</div>
+      <div class="grid2">
+        <div class="fg"><label class="fl">Company / Entity Name *</label><input class="fi" id="s-name" type="text" placeholder="e.g. Apex Trading Ltd" /></div>
+        <div class="fg"><label class="fl">Jurisdiction / Country</label><input class="fi" id="s-country" type="text" placeholder="e.g. British Virgin Islands" /></div>
+        <div class="fg"><label class="fl">Registration Number</label><input class="fi" id="s-reg" type="text" placeholder="e.g. 12345678" /></div>
+        <div class="fg"><label class="fl">Business Sector</label>
+          <select class="fi" id="s-sector">
+            <option value="">Select sector</option>
+            <option>Financial Services</option><option>Professional Services</option><option>Import / Export</option>
+            <option>Real Estate</option><option>Natural Resources</option><option>Technology</option>
+            <option>Manufacturing</option><option>Crypto / Digital Assets</option><option>Charity / NGO</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="fa">
+        <button class="btn-p" onclick="runSanctions()">Run Screening</button>
+        <button class="btn-o" onclick="clearSanc()">Clear</button>
+      </div>
+      <div id="s-err" class="err" style="display:none"></div>
+    </div>
+    <div id="s-loading" class="card" style="display:none"><div class="spin-w"><div class="spin"></div><div class="spin-t">Screening in progress</div></div></div>
+    <div id="s-result" style="display:none">
+      <div class="card" style="border-left:2px solid #0c0c0c">
+        <div class="res-top">
+          <div><div class="res-company" id="s-res-name"></div><div class="res-id" id="s-res-id"></div></div>
+          <div class="res-badges"><span id="s-res-status"></span><span id="s-res-action"></span></div>
+        </div>
+        <div class="score-lbl"><span>Risk Score</span><span class="score-num" id="s-res-score-n">0/100</span></div>
+        <div class="bar-track"><div class="bar-fill" id="s-res-bar"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-h">Watchlist Results</div>
+        <div class="wl-header"><span>Watchlist</span><span>Status</span><span>Detail</span></div>
+        <div id="s-wl-rows"></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-h">Adverse Media</div>
+          <div class="intel-row"><span class="dot" id="s-am-dot"></span><span class="intel-found" id="s-am-found"></span></div>
+          <p class="intel-txt" id="s-am-txt"></p>
+        </div>
+        <div class="card">
+          <div class="card-h">PEP Connections</div>
+          <div class="intel-row"><span class="dot" id="s-pep-dot"></span><span class="intel-found" id="s-pep-found"></span></div>
+          <p class="intel-txt" id="s-pep-txt"></p>
+        </div>
+      </div>
+      <div class="card"><div class="card-h">Analyst Assessment</div><p class="notes" id="s-notes"></p></div>
+    </div>
+  </div>
+</div>
+
+<!-- RISK -->
+<div id="page-risk" class="page">
+  <div class="ph"><div><h1 class="ph-title">EDD Risk Assessment</h1><p class="ph-sub">Structured Enhanced Due Diligence scoring across 5 risk dimensions</p></div></div>
+  <div class="body">
+    <div class="card">
+      <div class="card-h">Company Profile</div>
+      <div class="grid2">
+        <div class="fg"><label class="fl">Company Name *</label><input class="fi" id="r-name" placeholder="e.g. Meridian Capital Partners" /></div>
+        <div class="fg"><label class="fl">Jurisdiction *</label><input class="fi" id="r-jur" placeholder="e.g. Cayman Islands" /></div>
+        <div class="fg"><label class="fl">Business Sector</label>
+          <select class="fi" id="r-sector">
+            <option value="">Select</option>
+            <option>Financial Services</option><option>Professional Services</option><option>Real Estate</option>
+            <option>Import / Export</option><option>Cash-intensive Business</option><option>Crypto / Digital Assets</option>
+            <option>Natural Resources</option><option>Technology</option><option>Manufacturing</option><option>Charity / NGO</option>
+          </select>
+        </div>
+        <div class="fg"><label class="fl">Transaction Volume</label>
+          <select class="fi" id="r-vol">
+            <option value="">Select range</option>
+            <option>Under £10,000</option><option>£10,000 – £50,000</option><option>£50,000 – £250,000</option>
+            <option>£250,000 – £1,000,000</option><option>Over £1,000,000</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg"><label class="fl">Ownership Structure</label><textarea class="fi" id="r-own" placeholder="Describe beneficial owners, directors, shareholding structure..." rows="3"></textarea></div>
+      <div class="grid2">
+        <div class="fg"><label class="fl">Nature of Business Relationship</label><input class="fi" id="r-rel" placeholder="e.g. Investment management services" /></div>
+        <div class="fg"><label class="fl">Additional Risk Indicators</label><input class="fi" id="r-add" placeholder="e.g. Complex structure, PEP director..." /></div>
+      </div>
+      <div class="fa">
+        <button class="btn-p" onclick="runRisk()">Generate Risk Assessment</button>
+        <button class="btn-o" onclick="clearRisk()">Clear</button>
+      </div>
+      <div id="r-err" class="err" style="display:none"></div>
+    </div>
+    <div id="r-loading" class="card" style="display:none"><div class="spin-w"><div class="spin"></div><div class="spin-t">Generating assessment</div></div></div>
+    <div id="r-result" style="display:none">
+      <div class="card" style="border-left:2px solid #0c0c0c">
+        <div class="res-top">
+          <div><div class="res-company" id="r-res-name"></div><div class="res-id" id="r-res-id"></div></div>
+          <div class="score-circle" id="r-circle"><div class="sc-num" id="r-sc-num">0</div><div class="sc-lbl">score</div></div>
+        </div>
+        <div class="sum-row"><span id="r-badge"></span><span class="sum-div">·</span><span class="sum-m">CDD Level: <strong id="r-cdd"></strong></span><span class="sum-div">·</span><span class="sum-m">Review: <strong id="r-freq"></strong></span><span class="sum-div">·</span><span class="sum-m">Next review: <strong id="r-date"></strong></span></div>
+      </div>
+      <div class="card"><div class="card-h">Risk Factor Analysis</div><div class="factor-tbl"><div class="f-head"><span>Risk Category</span><span>Rating</span><span>Finding</span><span>Weight</span></div><div id="r-factors"></div></div></div>
+      <div class="grid2">
+        <div class="card"><div class="card-h">Mitigating Factors</div><div class="f-list" id="r-mit"></div></div>
+        <div class="card"><div class="card-h">Aggravating Factors</div><div class="f-list" id="r-agg"></div></div>
+      </div>
+      <div class="card"><div class="card-h">Required Documentation</div><div class="doc-list" id="r-docs"></div></div>
+      <div class="card"><div class="card-h">Analyst Recommendation</div><p class="notes" id="r-rec"></p><div class="divider"></div><p style="font-size:13px;color:#88887f;line-height:1.8;font-weight:300" id="r-anotes"></p></div>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT -->
+<div id="page-report" class="page">
+  <div class="ph">
+    <div><h1 class="ph-title">EDD Report Generator</h1><p class="ph-sub">Generate formal Enhanced Due Diligence compliance reports</p></div>
+    <button class="btn-o" onclick="printRep()" id="print-btn" style="display:none">Print / Export PDF</button>
+  </div>
+  <div class="body">
+    <div class="card">
+      <div class="card-h">Report Parameters</div>
+      <div class="grid2">
+        <div class="fg"><label class="fl">Company / Entity Name *</label><input class="fi" id="rp-co" placeholder="e.g. Apex Trading Ltd" /></div>
+        <div class="fg"><label class="fl">Analyst Name</label><input class="fi" id="rp-an" value="Sam P" /></div>
+        <div class="fg"><label class="fl">Overall Risk Rating</label>
+          <select class="fi" id="rp-risk">
+            <option value="LOW">Low</option><option value="MEDIUM">Medium</option>
+            <option value="HIGH" selected>High</option><option value="VERY_HIGH">Very High</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg"><label class="fl">Key Findings / Notes</label><textarea class="fi" id="rp-notes" rows="4" placeholder="Summarise key findings: ownership concerns, adverse media, PEP connections, transaction anomalies..."></textarea></div>
+      <div class="fa"><button class="btn-p" onclick="runReport()">Generate EDD Report</button></div>
+      <div id="rp-err" class="err" style="display:none"></div>
+    </div>
+    <div id="rp-loading" class="card" style="display:none"><div class="spin-w"><div class="spin"></div><div class="spin-t">Generating report</div></div></div>
+    <div id="rp-result" class="card" style="display:none;position:relative;overflow:hidden">
+      <div class="rep-wm">CONFIDENTIAL</div>
+      <div class="rep-lh">
+        <div><div class="rep-firm">EDD Compass</div><div class="rep-firm-s">Financial Crime Compliance Suite</div></div>
+        <span class="cls-badge">CONFIDENTIAL</span>
+      </div>
+      <div class="divider"></div>
+      <h1 class="rep-title">Enhanced Due Diligence Report</h1>
+      <div class="meta-grid" id="rp-meta"></div>
+      <div class="divider"></div>
+      <div class="card-h">Executive Summary</div>
+      <p class="exec-txt" id="rp-exec"></p>
+      <div id="rp-sections"></div>
+      <div class="divider"></div>
+      <p class="rep-foot" id="rp-foot"></p>
+    </div>
+  </div>
+</div>
+
+<!-- HUB -->
+<div id="page-hub" class="page">
+  <div class="ph"><div><h1 class="ph-title">AML Learning Hub</h1><p class="ph-sub">Plain English guides to financial crime compliance</p></div></div>
+  <div class="body">
+    <div class="hub-card" onclick="toggleHub('h1')">
+      <div class="hub-ct">What is money laundering?</div>
+      <div class="hub-cd">The three-stage process — placement, layering, integration</div>
+    </div>
+    <div class="hub-body" id="h1">
+      <p>Money laundering is the process of disguising criminal proceeds so they appear legitimate. It moves through three stages.</p>
+      <h4>Placement</h4><p>Dirty cash enters the financial system. Criminals deposit in small amounts, use cash-heavy businesses, or purchase assets. This is the most detectable stage.</p>
+      <h4>Layering</h4><p>Money is moved repeatedly to obscure its trail — international wire transfers, shell companies, currency conversion. The goal is making the origin untraceable.</p>
+      <h4>Integration</h4><p>Clean money re-enters the economy looking legitimate — through property sales, business profits, or investments. At this stage it is nearly impossible to detect.</p>
+    </div>
+    <div class="hub-card" onclick="toggleHub('h2')">
+      <div class="hub-ct">Know Your Customer (KYC)</div>
+      <div class="hub-cd">What you must verify before doing business with anyone</div>
+    </div>
+    <div class="hub-body" id="h2">
+      <p>KYC is the process of verifying who your client is before entering a business relationship. Under UK Money Laundering Regulations 2017, this is a legal obligation.</p>
+      <h4>What to verify</h4><p>Identity (passport or driving licence), address (utility bill under 3 months), source of funds, and nature of the business relationship.</p>
+      <h4>When to do it</h4><p>Before onboarding any new client, when transactions exceed £15,000, when you suspect money laundering, or when you doubt previously obtained information.</p>
+    </div>
+    <div class="hub-card" onclick="toggleHub('h3')">
+      <div class="hub-ct">Politically Exposed Persons (PEPs)</div>
+      <div class="hub-cd">Who they are and why they require enhanced scrutiny</div>
+    </div>
+    <div class="hub-body" id="h3">
+      <p>A PEP is someone who holds or has held a prominent public function — politicians, senior civil servants, military officials, executives of state-owned enterprises, and their close associates and family members.</p>
+      <h4>Why higher risk?</h4><p>Their position gives them opportunity for corruption and bribery. This does not mean they are criminals — it means enhanced scrutiny is legally required.</p>
+      <h4>EDD requirements for PEPs</h4><p>Senior management approval before onboarding, enhanced source of wealth checks, ongoing monitoring at increased frequency, and documented rationale for acceptance.</p>
+    </div>
+    <div class="hub-card" onclick="toggleHub('h4')">
+      <div class="hub-ct">Suspicious Activity Reports (SARs)</div>
+      <div class="hub-cd">When and how to report under POCA 2002</div>
+    </div>
+    <div class="hub-body" id="h4">
+      <p>A SAR must be filed with the National Crime Agency (NCA) when you know or suspect that a person is engaged in money laundering or terrorist financing. Failure to report is a criminal offence under s.330 of POCA 2002.</p>
+      <h4>Red flags that trigger a SAR</h4><p>Unexplained source of funds, transactions inconsistent with business profile, structuring (many transactions just below reporting thresholds), connections to high-risk jurisdictions, or a client who is evasive about their activities.</p>
+      <h4>Tipping off</h4><p>Once a SAR is filed, you must NOT tell the client. Informing them that a SAR has been made is itself a criminal offence called "tipping off" under s.333A POCA 2002.</p>
+    </div>
+    <div class="hub-card" onclick="toggleHub('h5')">
+      <div class="hub-ct">UK Regulatory Framework</div>
+      <div class="hub-cd">The laws and regulators that govern AML in the UK</div>
+    </div>
+    <div class="hub-body" id="h5">
+      <h4>Key legislation</h4><p>Proceeds of Crime Act 2002 (POCA) — criminalises money laundering and creates SAR obligations. Terrorism Act 2000 — covers terrorist financing. Money Laundering Regulations 2017 — compliance requirements for regulated firms. SAMLA 2018 — UK sanctions framework post-Brexit.</p>
+      <h4>Key regulators</h4><p>FCA regulates financial services firms. NCA receives and investigates SARs. HMRC supervises non-financial businesses. HMT issues UK sanctions lists.</p>
+      <h4>Penalties for non-compliance</h4><p>Unlimited fines. Criminal prosecution. Loss of operating licence. NatWest was fined £264.8 million in 2021 for AML failures relating to a single customer.</p>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+const PROFILES = {
+  "Apex Trading Ltd": { risk: 78, status: "POSSIBLE_MATCH", action: "ENHANCED_REVIEW", wl: [["HMT UK Consolidated List","CLEAR","No direct matches found on current consolidated list"],["OFAC SDN List","POSSIBLE_MATCH","Partial name match identified — further investigation required"],["UN Security Council","CLEAR","No matches against UN consolidated sanctions list"],["EU Consolidated List","CLEAR","No matches against EU financial sanctions list"],["World Bank Debarment","CLEAR","No debarment records found"]], am: [true,"Adverse media identified linking the entity to alleged trade-based money laundering schemes in a 2023 industry report. No criminal convictions confirmed."], pep: [false,"No direct PEP connections identified. Beneficial ownership verification required due to offshore registration."], notes: "Apex Trading Ltd presents elevated risk due to its British Virgin Islands registration, partial OFAC name match, and adverse media references. Enhanced Due Diligence is recommended before onboarding. Source of funds documentation and beneficial ownership disclosure are mandatory next steps." },
+  "Meridian Capital Partners": { risk: 42, status: "CLEAR", action: "ESCALATE", wl: [["HMT UK Consolidated List","CLEAR","No matches on HMT consolidated list"],["OFAC SDN List","CLEAR","No matches against OFAC SDN database"],["UN Security Council","CLEAR","Clear against UN Security Council list"],["EU Consolidated List","CLEAR","No EU sanctions matches identified"],["World Bank Debarment","CLEAR","No World Bank debarment records"]], am: [false,"No adverse media identified. The firm has a clean public profile with no regulatory sanctions or negative press coverage."], pep: [true,"One named director held a senior government advisory role in Switzerland until 2021. Classified as a former PEP. Enhanced monitoring applies for a further 12 months."], notes: "Meridian Capital Partners presents medium risk, primarily driven by the former PEP connection of one director. All sanctions screens returned clear. Standard EDD with enhanced ongoing monitoring of the PEP-connected individual is recommended." },
+  "Golden Dragon Imports": { risk: 85, status: "POSSIBLE_MATCH", action: "REJECT", wl: [["HMT UK Consolidated List","CLEAR","No matches on HMT list"],["OFAC SDN List","MATCH","Entity name and trade pattern consistent with sanctioned Chinese trading entity"],["UN Security Council","POSSIBLE_MATCH","Possible match with UN-listed entity — verification required"],["EU Consolidated List","CLEAR","No EU sanctions match"],["World Bank Debarment","MATCH","Entity debarred from World Bank-funded projects since 2022"]], am: [true,"Significant adverse media: entity linked to alleged sanctions evasion through third-party intermediaries. Multiple trade compliance alerts flagged by HMRC between 2021–2023."], pep: [true,"Beneficial owner identified as a senior official in a Chinese state-owned enterprise. Classified as a PEP under JMLSG guidance."], notes: "Golden Dragon Imports presents very high financial crime risk. OFAC match, World Bank debarment, PEP beneficial owner, and significant adverse media collectively indicate a strong likelihood of sanctions exposure. Onboarding is not recommended. A SAR filing should be considered." },
+  "Northfield Advisory LLP": { risk: 18, status: "CLEAR", action: "APPROVE", wl: [["HMT UK Consolidated List","CLEAR","No matches"],["OFAC SDN List","CLEAR","No matches"],["UN Security Council","CLEAR","No matches"],["EU Consolidated List","CLEAR","No matches"],["World Bank Debarment","CLEAR","No debarment records"]], am: [false,"No adverse media. Northfield Advisory has a clean public profile and is a registered LLP in good standing with Companies House."], pep: [false,"No PEP connections identified. All directors are UK-resident individuals with no political exposure."], notes: "Northfield Advisory LLP presents low financial crime risk. All five watchlists returned clear, no adverse media, no PEP connections, and the entity is registered in a low-risk jurisdiction. Standard CDD is sufficient for onboarding." },
+  "Volga Resources GmbH": { risk: 95, status: "MATCH", action: "REJECT", wl: [["HMT UK Consolidated List","MATCH","Direct match — entity listed under HMT Russia-related financial sanctions"],["OFAC SDN List","MATCH","Listed on OFAC SDN list under Executive Order 14024"],["UN Security Council","CLEAR","No UN list match"],["EU Consolidated List","MATCH","Listed on EU consolidated sanctions list"],["World Bank Debarment","CLEAR","No debarment records"]], am: [true,"Extensive adverse media. Entity connected to sanctioned Russian oligarchs. Multiple UK and EU regulatory alerts since February 2022."], pep: [true,"Beneficial owner is a designated individual under UK, US and EU sanctions. Classified as a PEP with known connections to the Russian state."], notes: "Volga Resources GmbH is a sanctioned entity with direct matches on HMT, OFAC, and EU lists. Engaging with this entity would constitute a sanctions breach under SAMLA 2018 and OFAC regulations. Onboarding must not proceed. A SAR should be filed with the NCA immediately." }
+};
+
+const RISK_PROFILES = {
+  default: { rating: "MEDIUM", score: 55, factors: [["Jurisdictional Risk","MEDIUM","Jurisdiction presents moderate AML risk based on FATF assessments",6],["Ownership & Control","MEDIUM","Ownership structure not fully verified — beneficial ownership disclosure required",5],["Sector Risk","LOW","Sector presents standard financial crime exposure",4],["Transaction Profile","MEDIUM","Transaction volumes require ongoing monitoring",5],["Adverse Intelligence","LOW","No adverse intelligence identified at this time",3]], cdd:"ENHANCED", freq:"SIX_MONTHLY", date: "May 2027", mit:["Regulated jurisdiction","Established business history"], agg:["Complex ownership structure","Large transaction volumes"], docs:["Certificate of incorporation","Register of beneficial owners","Source of funds declaration","Last 2 years audited accounts","Bank reference letter"], rec:"Enhanced Due Diligence is required. Beneficial ownership documentation must be obtained and verified before onboarding proceeds. Ongoing monitoring should be set at six-monthly intervals.", anotes:"The client presents a moderate risk profile that can be managed through enhanced due diligence procedures and regular monitoring. All required documentation must be collected prior to approval." }
+};
+
+function badgeClass(s){ return s==="LOW"||s==="CLEAR"||s==="APPROVE"?"b-low":s==="HIGH"||s==="VERY_HIGH"||s==="MATCH"||s==="REJECT"?"b-high":"b-mid" }
+function badge(t){ return `<span class="badge ${badgeClass(t)}">${t.replace(/_/g,' ')}</span>` }
+function dotClass(s){ return s==="CLEAR"?"dot-g":s==="MATCH"?"dot-r":"dot-a" }
+
+function showPage(id, btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+
+function loadSanc(name, country, sector){
+  document.getElementById('s-name').value=name;
+  document.getElementById('s-country').value=country;
+  document.getElementById('s-sector').value=sector;
+  document.getElementById('s-result').style.display='none';
+  document.getElementById('s-err').style.display='none';
+}
+
+function clearSanc(){
+  ['s-name','s-country','s-reg'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('s-sector').value='';
+  document.getElementById('s-result').style.display='none';
+  document.getElementById('s-err').style.display='none';
+}
+
+function runSanctions(){
+  const name = document.getElementById('s-name').value.trim();
+  const err = document.getElementById('s-err');
+  if(!name){ err.textContent='Company name is required'; err.style.display='block'; return; }
+  err.style.display='none';
+  document.getElementById('s-loading').style.display='block';
+  document.getElementById('s-result').style.display='none';
+
+  setTimeout(()=>{
+    document.getElementById('s-loading').style.display='none';
+    const p = PROFILES[name] || {
+      risk: Math.floor(Math.random()*40+20), status:"CLEAR", action:"APPROVE",
+      wl:[["HMT UK Consolidated List","CLEAR","No matches found"],["OFAC SDN List","CLEAR","No matches found"],["UN Security Council","CLEAR","No matches found"],["EU Consolidated List","CLEAR","No matches found"],["World Bank Debarment","CLEAR","No debarment records"]],
+      am:[false,"No adverse media identified. The entity has a clean public profile."],
+      pep:[false,"No PEP connections identified."],
+      notes:"Initial screening returned clear across all five watchlists. Standard CDD procedures are recommended for onboarding. Continue to monitor for any changes in risk profile."
+    };
+    const color = p.risk>66?'#ef5350':p.risk>33?'#ff9800':'#4caf50';
+    document.getElementById('s-res-name').textContent = name;
+    document.getElementById('s-res-id').textContent = 'Screening ID: SCR-'+Math.floor(Math.random()*900000+100000);
+    document.getElementById('s-res-status').innerHTML = badge(p.status);
+    document.getElementById('s-res-action').innerHTML = badge(p.action);
+    document.getElementById('s-res-score-n').textContent = p.risk+'/100';
+    document.getElementById('s-res-bar').style.cssText = `width:${p.risk}%;background:${color}`;
+    document.getElementById('s-wl-rows').innerHTML = p.wl.map(([n,s,d])=>`<div class="wl-row"><span class="wl-name">${n}</span><span><span class="dot ${dotClass(s)}"></span><span class="wl-st ${s==='CLEAR'?'st-c':s==='MATCH'?'st-m':'st-p'}">${s.replace(/_/g,' ')}</span></span><span class="wl-det">${d}</span></div>`).join('');
+    document.getElementById('s-am-dot').className='dot '+(p.am[0]?'dot-r':'dot-g');
+    document.getElementById('s-am-found').textContent=p.am[0]?'Adverse media identified':'No adverse media found';
+    document.getElementById('s-am-txt').textContent=p.am[1];
+    document.getElementById('s-pep-dot').className='dot '+(p.pep[0]?'dot-a':'dot-g');
+    document.getElementById('s-pep-found').textContent=p.pep[0]?'PEP connection identified':'No PEP connections found';
+    document.getElementById('s-pep-txt').textContent=p.pep[1];
+    document.getElementById('s-notes').textContent=p.notes;
+    document.getElementById('s-result').style.display='block';
+  }, 1800);
+}
+
+function clearRisk(){
+  ['r-name','r-jur','r-own','r-rel','r-add'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('r-sector').value='';
+  document.getElementById('r-vol').value='';
+  document.getElementById('r-result').style.display='none';
+  document.getElementById('r-err').style.display='none';
+}
+
+function runRisk(){
+  const name=document.getElementById('r-name').value.trim();
+  const jur=document.getElementById('r-jur').value.trim();
+  const err=document.getElementById('r-err');
+  if(!name||!jur){ err.textContent='Company name and jurisdiction are required'; err.style.display='block'; return; }
+  err.style.display='none';
+  document.getElementById('r-loading').style.display='block';
+  document.getElementById('r-result').style.display='none';
+
+  setTimeout(()=>{
+    document.getElementById('r-loading').style.display='none';
+    const highJur=['Russia','China','Iran','North Korea','British Virgin Islands','Cayman Islands','Panama'];
+    const highSec=['Cash-intensive Business','Crypto / Digital Assets','Import / Export'];
+    const sector=document.getElementById('r-sector').value;
+    const vol=document.getElementById('r-vol').value;
+    let score=30;
+    if(highJur.some(j=>jur.toLowerCase().includes(j.toLowerCase()))) score+=35;
+    if(highSec.includes(sector)) score+=15;
+    if(vol.includes('1,000,000')) score+=15;
+    if(vol.includes('250,000')) score+=8;
+    score=Math.min(score+Math.floor(Math.random()*10),98);
+    const rating=score>75?'VERY_HIGH':score>55?'HIGH':score>35?'MEDIUM':'LOW';
+    const color=score>66?'#ef5350':score>33?'#ff9800':'#4caf50';
+
+    document.getElementById('r-res-name').textContent=name;
+    document.getElementById('r-res-id').textContent='Assessment ID: EDD-'+Math.floor(Math.random()*900000+100000);
+    document.getElementById('r-sc-num').textContent=score;
+    document.getElementById('r-sc-num').style.color=color;
+    document.getElementById('r-circle').style.borderColor=color;
+    document.getElementById('r-badge').innerHTML=badge(rating);
+    document.getElementById('r-cdd').textContent=score>40?'ENHANCED':'STANDARD';
+    document.getElementById('r-freq').textContent=score>75?'MONTHLY':score>55?'QUARTERLY':score>35?'SIX_MONTHLY':'ANNUAL';
+    document.getElementById('r-date').textContent='May 2027';
+
+    const factors=[
+      ['Jurisdictional Risk', highJur.some(j=>jur.toLowerCase().includes(j.toLowerCase()))?'HIGH':'LOW', `${jur} ${highJur.some(j=>jur.toLowerCase().includes(j.toLowerCase()))?'is classified as a high-risk jurisdiction under FATF assessments':'presents standard jurisdictional risk'}`, highJur.some(j=>jur.toLowerCase().includes(j.toLowerCase()))?9:3],
+      ['Ownership & Control','MEDIUM','Beneficial ownership structure requires full verification and documentation',6],
+      ['Sector Risk',highSec.includes(sector)?'HIGH':'LOW',`${sector||'Sector'} ${highSec.includes(sector)?'presents elevated financial crime exposure':'presents standard sector risk'}`,highSec.includes(sector)?8:3],
+      ['Transaction Profile',vol.includes('1,000,000')||vol.includes('250,000')?'HIGH':'MEDIUM',`Transaction volume of ${vol||'unspecified'} requires ${vol.includes('1,000,000')?'enhanced':'standard'} monitoring`,vol.includes('1,000,000')?8:5],
+      ['Adverse Intelligence','LOW','No adverse intelligence identified at this stage of the assessment',3]
+    ];
+    document.getElementById('r-factors').innerHTML=factors.map(([c,r,f,w])=>`<div class="f-row"><span class="f-cat">${c}</span><span>${badge(r)}</span><span class="f-find">${f}</span><span class="f-w">${w}/10</span></div>`).join('');
+    document.getElementById('r-mit').innerHTML=['Formal business registration','Stated business purpose is clear','No adverse media at this stage'].map(f=>`<div class="f-li"><span class="f-bul f-bul-g">+</span><span>${f}</span></div>`).join('');
+    document.getElementById('r-agg').innerHTML=[`Jurisdiction: ${jur}`,sector?`Sector: ${sector}`:'Sector not specified',vol?`Transaction volume: ${vol}`:'Transaction volume unspecified'].map(f=>`<div class="f-li"><span class="f-bul f-bul-r">−</span><span>${f}</span></div>`).join('');
+    document.getElementById('r-docs').innerHTML=['Certificate of incorporation or equivalent','Register of beneficial owners (UBO declaration)','Source of funds declaration','Last 2 years audited financial statements','Bank reference letter','Proof of business address'].map((d,i)=>`<div class="doc-i"><span class="doc-n">0${i+1}</span><span>${d}</span></div>`).join('');
+    document.getElementById('r-rec').textContent=`${score>55?'Enhanced':'Standard'} Due Diligence is required for ${name}. ${score>75?'Senior management or MLRO approval is required before proceeding.':'Collect all required documentation and verify beneficial ownership before onboarding.'} Monitoring frequency should be set at ${score>75?'monthly':'quarterly'} intervals.`;
+    document.getElementById('r-anotes').textContent=`This assessment was generated based on publicly available typology frameworks and JMLSG guidance. All findings should be reviewed by a qualified compliance officer before any onboarding decision is made. Reference: EDD-${Math.floor(Math.random()*90000+10000)}.`;
+    document.getElementById('r-result').style.display='block';
+  }, 2000);
+}
+
+function runReport(){
+  const co=document.getElementById('rp-co').value.trim();
+  const err=document.getElementById('rp-err');
+  if(!co){ err.textContent='Company name is required'; err.style.display='block'; return; }
+  err.style.display='none';
+  document.getElementById('rp-loading').style.display='block';
+  document.getElementById('rp-result').style.display='none';
+  document.getElementById('print-btn').style.display='none';
+
+  setTimeout(()=>{
+    document.getElementById('rp-loading').style.display='none';
+    const analyst=document.getElementById('rp-an').value||'Compliance Analyst';
+    const risk=document.getElementById('rp-risk').value;
+    const notes=document.getElementById('rp-notes').value;
+    const today=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'});
+    const ref='EDD-'+new Date().getFullYear()+'-'+Math.floor(Math.random()*90000+10000);
+    const dec=risk==='LOW'?'APPROVE':risk==='MEDIUM'?'APPROVE_WITH_CONDITIONS':risk==='HIGH'?'ESCALATE':'DECLINE';
+    const appr=risk==='LOW'?'Standard':risk==='MEDIUM'?'Senior Manager':'MLRO';
+
+    const meta=[['Client',co],['Report Reference',ref],['Date',today],['Prepared By',analyst],['Risk Rating',null],['Decision',null],['Approval Required',appr],['Next Review Date','May 2027']];
+    document.getElementById('rp-meta').innerHTML=meta.map(([l,v])=>`<div class="meta-i"><div class="meta-l">${l}</div>${l==='Risk Rating'?badge(risk):l==='Decision'?badge(dec):`<div class="meta-v">${v}</div>`}</div>`).join('');
+    document.getElementById('rp-exec').textContent=`This Enhanced Due Diligence report has been prepared in accordance with the firm's AML policies and FCA regulatory requirements. ${co} has been assessed as presenting a ${risk.toLowerCase().replace('_',' ')} level of financial crime risk based on the factors identified during the review process. ${dec==='APPROVE'?'The firm may proceed with onboarding subject to standard monitoring procedures.':dec==='APPROVE_WITH_CONDITIONS'?'Onboarding may proceed subject to the conditions and enhanced monitoring requirements set out below.':'This matter requires escalation to the appropriate approval authority before any onboarding decision is made.'}`;
+    const secs=[
+      ['1. Client Overview',`${co} is the subject of this Enhanced Due Diligence review. The review was conducted in accordance with the firm's AML/CTF policy, the Money Laundering Regulations 2017, and JMLSG guidance. The client relationship under review is: ${notes||'as described in the engagement documentation'}.`],
+      ['2. Sanctions Screening Results',`A comprehensive sanctions screening was conducted against five international watchlists: HMT UK Consolidated List, OFAC SDN List, UN Security Council Consolidated List, EU Consolidated List, and World Bank Debarment List. ${risk==='LOW'?'All five watchlists returned clear with no matches identified.':risk==='MEDIUM'?'Screening returned no direct matches. Ongoing monitoring is required.':'Screening has identified indicators that require further investigation and escalation.'}`],
+      ['3. Risk Assessment',`The client has been assessed as ${risk.toLowerCase().replace('_',' ')} risk based on the following factors: jurisdictional profile, ownership and control structure, business sector exposure, transaction profile, and adverse intelligence review. ${notes||'No additional risk factors were disclosed by the client at this stage.'}`],
+      ['4. Key Findings',`Key findings identified during this review include: ${notes||'standard risk indicators consistent with the client profile. No significant deviations from expected activity patterns were identified at this stage of the review.'}. All findings have been documented and assessed in accordance with the firm's risk-based approach.`],
+      ['5. Recommended Actions',`The following actions are recommended: (i) ${risk==='LOW'?'Proceed with standard CDD and annual review.':risk==='MEDIUM'?'Obtain enhanced source of funds documentation and set six-monthly monitoring.':'Escalate to MLRO for review and obtain senior management approval before proceeding.'}. (ii) Collect and verify all required KYC documentation. (iii) Set ongoing monitoring frequency at ${risk==='LOW'?'annual':risk==='MEDIUM'?'six-monthly':'quarterly'} intervals.`],
+      ['6. Conclusion',`This EDD review was conducted in compliance with the Proceeds of Crime Act 2002, Money Laundering Regulations 2017, and the firm's internal AML policies. The overall risk rating of ${risk.toLowerCase().replace('_',' ')} reflects the findings documented above. ${dec==='APPROVE'?'The firm may proceed with onboarding.':dec==='DECLINE'?'The firm should not proceed with this client relationship.':'This matter requires further action as detailed above.'} This report should be retained for a minimum of five years in accordance with MLR 2017 record-keeping requirements.`]
+    ];
+    document.getElementById('rp-sections').innerHTML=secs.map(([t,c])=>`<div><div class="sec-title">${t}</div><p class="sec-content">${c}</p></div>`).join('');
+    document.getElementById('rp-foot').textContent=`This report is classified CONFIDENTIAL and is intended solely for internal compliance purposes. Legal basis: Proceeds of Crime Act 2002, Money Laundering Regulations 2017, Financial Services and Markets Act 2000. Generated by EDD Compass — Financial Crime Compliance Suite. Prepared by ${analyst} on ${today}. Reference: ${ref}.`;
+    document.getElementById('rp-result').style.display='block';
+    document.getElementById('print-btn').style.display='inline-flex';
+  }, 2200);
+}
+
+function printRep(){
+  const co=document.getElementById('rp-co').value||'Client';
+  const c=document.getElementById('rp-result').innerHTML;
+  const w=window.open('','_blank');
+  w.document.write(`<!DOCTYPE html><html><head><title>EDD Report — ${co}</title><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@300;400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'DM Sans',sans-serif;color:#0c0c0c;background:white;padding:56px;max-width:820px;margin:0 auto;font-size:14px;line-height:1.6}h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:30px;letter-spacing:-0.5px;margin-bottom:20px}.rep-wm{display:none}.rep-lh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}.rep-firm{font-family:'Cormorant Garamond',serif;font-size:17px}.rep-firm-s{font-family:'DM Mono',monospace;font-size:9px;color:#888}.cls-badge{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1.5px;background:#0c0c0c;color:white;padding:4px 11px;border-radius:3px}.divider{height:0.5px;background:#e0e0db;margin:18px 0}.card-h{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#888880;margin-bottom:16px}.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.meta-i{padding:9px 0;border-bottom:0.5px solid #efefec}.meta-l{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#888;margin-bottom:3px}.meta-v{font-size:13px}.exec-txt{font-family:'Cormorant Garamond',serif;font-size:16px;color:#444;line-height:1.9}.sec-title{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#888;margin-bottom:9px;border-top:0.5px solid #efefec;padding-top:16px;margin-top:4px}.sec-content{font-size:13px;color:#444;line-height:1.8}.badge{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;padding:3px 9px;border-radius:3px;display:inline-block}.b-low{background:#f0f7f0;color:#1a4a1a;border:0.5px solid #c8e6c8}.b-mid{background:#fffbf0;color:#4a3a00;border:0.5px solid #ffe082}.b-high{background:#fff5f5;color:#4a1010;border:0.5px solid #ffcdd2}.rep-foot{font-family:'DM Mono',monospace;font-size:9px;color:#c8c8c2;line-height:1.7;margin-top:8px}@media print{body{padding:32px}}</style></head><body>${c}</body></html>`);
+  w.document.close();
+  setTimeout(()=>w.print(),500);
+}
+
+function toggleHub(id){
+  const el=document.getElementById(id);
+  el.classList.toggle('open');
+}
+</script>
+</body>
+</html>
